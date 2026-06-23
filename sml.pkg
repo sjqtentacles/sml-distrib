@@ -1,0 +1,5 @@
+package github.com/sjqtentacles/sml-distrib
+
+require {
+  github.com/sjqtentacles/sml-prng
+}
