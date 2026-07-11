@@ -51,6 +51,33 @@ Reference from your `.mlb`:
 lib/github.com/sjqtentacles/sml-distrib/distrib.mlb
 ```
 
+## Example
+
+`make example` builds and runs [`examples/demo.sml`](examples/demo.sml), which
+evaluates pdf/cdf and draws pure samples from Normal, Gamma, and Poisson
+distributions, threading an sml-prng SplitMix64 generator seeded from a
+literal constant (output is byte-identical under MLton and Poly/ML):
+
+```
+Normal(mu=0, sigma=1):
+  pdf 0.0  = 0.398942
+  pdf 1.0  = 0.241971
+  cdf 1.96 = 0.975002
+  sample 1 = ~0.734017
+  sample 2 = ~0.722696
+
+Gamma(shape=2, scale=2):
+  pdf 3.0  = 0.167348
+  cdf 3.0  = 0.442175
+  sample 1 = 16.019550
+
+Poisson(lambda=4):
+  pdf 4    = 0.195367
+  cdf 4    = 0.628837
+  sample 1 = 2
+  sample 2 = 2
+```
+
 ## Building and testing
 
 ```sh
