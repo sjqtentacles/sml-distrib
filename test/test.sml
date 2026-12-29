@@ -116,6 +116,23 @@ struct
                    (Real.== (D.Normal.cdf std Real.posInf, 1.0) andalso
                     Real.== (D.Normal.cdf std Real.negInf, 0.0))
 
+    val () = section "Gamma at infinity, and cdfs with large parameters"
+    val () = List.app
+      (fn (name, shape) =>
+         let val p : D.Gamma.param = { shape = shape, scale = 1.0 }
+         in check ("Gamma(" ^ name ^ ",1) pdf(+inf) is 0")
+                  (Real.== (D.Gamma.pdf p Real.posInf, 0.0));
+            check ("Gamma(" ^ name ^ ",1) cdf(+inf) is 1")
+                  (Real.== (D.Gamma.cdf p Real.posInf, 1.0))
+         end)
+      [("0.5", 0.5), ("1", 1.0), ("2", 2.0)]
+    (* P(a, a) = 1/2 + 1/(3 sqrt (2 pi a)) + O(a^(-3/2)) *)
+    val () = checkRealTol 1E~8 "Gamma(1e6,1) cdf(1e6)"
+               (0.5 + 1.0 / (3.0 * Math.sqrt (2.0 * Math.pi * 1E6)),
+                D.Gamma.cdf { shape = 1E6, scale = 1.0 } 1E6)
+    val () = checkRealTol 1E~7 "Beta(1e7,1e7) cdf(0.5)"
+               (0.5, D.Beta.cdf { alpha = 1E7, beta = 1E7 } 0.5)
+
     val () = section "Binomial with large n"
     val b2000 : D.Binomial.param = { n = 2000, p = 0.5 }
     val () = checkReal "Binom(2000,0.5) pdf(1000)"
