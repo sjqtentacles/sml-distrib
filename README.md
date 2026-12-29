@@ -36,7 +36,12 @@ val (k, rng') = Distrib.Poisson.sample {lambda=3.0} rng
 - `Gamma` sampling uses the Marsaglia–Tsang method; shape < 1 is handled via
   the boost trick but may be slightly slower.
 - No multivariate distributions (MVN, Dirichlet) — out of scope for this library.
-- All functions raise `Distrib.Domain` on invalid parameters (e.g. `sigma <= 0`).
+- All functions raise `Distrib.Domain` on invalid parameters: NaN or infinite
+  parameters, `sigma`, `shape`, `scale`, `alpha` or `beta` `<= 0`, `lambda < 0`,
+  `n < 0`, and `p` outside `[0, 1]`.
+- `Poisson.sample` multiplies uniforms for `lambda < 500` and uses Hörmann's
+  PTRS transformed rejection from 500 up. Above `2e9` it raises `Domain`, since
+  a draw might not fit a 32-bit `int`.
 
 ## Installing with smlpkg
 
@@ -74,8 +79,8 @@ Gamma(shape=2, scale=2):
 Poisson(lambda=4):
   pdf 4    = 0.195367
   cdf 4    = 0.628837
-  sample 1 = 2
-  sample 2 = 2
+  sample 1 = 4
+  sample 2 = 3
 ```
 
 ## Building and testing
