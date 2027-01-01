@@ -257,5 +257,8 @@ struct
     val () = badBinomial "n=-1" { n = ~1, p = 0.5 }
     val () = badBinomial "p=1.5" { n = 5, p = 1.5 }
     val () = badBinomial "p=nan" { n = 5, p = nan }
+    val () = ExtTests.run ()
+    val () = CallerShapes.run ()
+    val () = ExtTestsXoshiro.run ()
   in Harness.run () end
 end
